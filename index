@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090713">
+  <meta name="description" content="DESIGN.exe: una máquina arcade interactiva para explorar un proceso de aprendizaje.">
+  <title>DESIGN.exe — Become the Player</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+
+  <main class="arcade">
+    <header class="marquee">
+      <span class="marquee__eyebrow">INSERT COIN · START YOUR JOURNEY</span>
+      <h1>MULTIMEDIA ARCADE</h1>
+      <span class="marquee__status"><i class="status-dot"></i> SYSTEM ONLINE</span>
+    </header>
+
+    <section class="cabinet" aria-label="Máquina arcade DESIGN.exe">
+      <i class="cabinet__rail cabinet__rail--pink" aria-hidden="true"></i>
+      <i class="cabinet__rail cabinet__rail--cyan" aria-hidden="true"></i>
+
+      <div class="screen-bezel">
+        <div class="screen">
+          <div class="screen__scanlines" aria-hidden="true"></div>
+
+          <section class="view intro-view" id="intro-view">
+            <p class="screen-kicker">MULTIMEDIA ARCADE</p>
+            <h2 class="intro-title">DESIGN<span>.exe</span></h2>
+            <p class="player-detected">PLAYER 01 DETECTED</p>
+            <p class="intro-instruction">YOUR HANDS ARE YOUR CONTROLLER</p>
+            <button class="neon-button neon-button--pink" id="start-button" type="button">
+              PRESS START TO BEGIN
+            </button>
+            <p class="intro-note">Activa la cámara y usa una pinza con pulgar e índice para jugar.</p>
+          </section>
+
+          <section class="view game-view" id="game-view" hidden>
+            <header class="game-hud">
+              <div>
+                <span class="hud-label">PLAYER 01</span>
+                <strong class="hud-level" id="level-label">LEVEL 01 · EXPLORER</strong>
+              </div>
+
+              <div class="hud-progress">
+                <div class="hud-progress__top">
+                  <span>PROGRESO</span>
+                  <span id="progress-label">0 / 5 SECCIONES</span>
+                </div>
+                <div
+                  class="progress-track"
+                  id="progress-track"
+                  role="progressbar"
+                  aria-label="Secciones exploradas"
+                  aria-valuemin="0"
+                  aria-valuemax="5"
+                  aria-valuenow="0"
+                >
+                  <span class="progress-fill" id="progress-fill"></span>
+                </div>
+              </div>
+
+              <div class="hud-xp">
+                <span class="hud-label">EXPERIENCIA</span>
+                <strong id="xp-label">000 XP</strong>
+              </div>
+            </header>
+
+            <div class="screen-content">
+              <div class="section-heading">
+                <div>
+                  <p class="screen-kicker" id="section-kicker">SELECT YOUR LEVEL</p>
+                  <h2 id="section-title">Tu recorrido empieza aquí</h2>
+                </div>
+                <span class="section-index" id="section-index">00 / 05</span>
+              </div>
+
+              <section class="section-panel hub-panel" id="hub-panel">
+                <div>
+                  <p class="hub-lead">La máquina está lista, jugador.</p>
+                  <p>Apunta con tu índice y junta el pulgar con el índice para seleccionar una estación.</p>
+                  <p>También puedes recorrer cada sección libremente: no hay un orden obligatorio.</p>
+                  <p class="keyboard-hint">Alternativa: ← → elegir · Enter seleccionar · Esc volver</p>
+                </div>
+                <div class="hub-signal" aria-hidden="true"><i></i></div>
+              </section>
+
+              <section class="section-panel content-panel" id="content-panel" hidden>
+                <div class="slides" id="slides">
+                  <article class="slide" data-section="tools">
+                    <span class="slide-tag">TOOLS · ESTACIÓN 01</span>
+                    <h3>Herramientas para hacer ideas</h3>
+                    <p>Explica al menos tres tecnologías o herramientas que exploraste: cómo funcionan, qué posibilidades ofrecen y qué limitaciones encontraste.</p>
+                    <div class="prompt-box">
+                      <strong>Para cada herramienta</strong>
+                      <ul>
+                        <li>¿Para qué sirve y cómo la utilizaste?</li>
+                        <li>¿Qué posibilidades te abrió?</li>
+                        <li>¿Qué dificultad o limitación encontraste?</li>
+                      </ul>
+                    </div>
+                    <p class="editable-note">Reemplaza esta guía por tu experiencia con la primera herramienta. Duplica esta tarjeta para las demás.</p>
+                  </article>
+
+                  <article class="slide" data-section="projects">
+                    <span class="slide-tag">PROJECTS · ARCHIVO 01</span>
+                    <h3>TP1 — El primer prototipo</h3>
+                    <div class="project-placeholder">IMAGEN TP1 <small>Reemplaza este espacio por tu imagen</small></div>
+                    <div class="prompt-box">
+                      <strong>Documenta el proyecto</strong>
+                      <ul>
+                        <li><b>Objetivo:</b> ¿qué buscabas explorar?</li>
+                        <li><b>Resolución:</b> ¿qué decisiones tomaste?</li>
+                        <li><b>Próximo paso:</b> ¿qué modificarías?</li>
+                      </ul>
+                    </div>
+                  </article>
+
+                  <article class="slide" data-section="projects">
+                    <span class="slide-tag">PROJECTS · ARCHIVO 02</span>
+                    <h3>TP2 — Una nueva dirección</h3>
+                    <div class="project-placeholder">IMAGEN TP2 <small>Reemplaza este espacio por tu imagen</small></div>
+                    <div class="prompt-box">
+                      <strong>Documenta el proyecto</strong>
+                      <ul>
+                        <li><b>Objetivo:</b> ¿qué buscabas explorar?</li>
+                        <li><b>Resolución:</b> ¿qué decisiones tomaste?</li>
+                        <li><b>Próximo paso:</b> ¿qué modificarías?</li>
+                      </ul>
+                    </div>
+                  </article>
+
+                  <article class="slide" data-section="projects">
+                    <span class="slide-tag">PROJECTS · ARCHIVO 03</span>
+                    <h3>TP3 — Integración final</h3>
+                    <div class="project-placeholder">IMAGEN TP3 <small>Reemplaza este espacio por tu imagen</small></div>
+                    <div class="prompt-box">
+                      <strong>Documenta el proyecto</strong>
+                      <ul>
+                        <li><b>Objetivo:</b> ¿qué buscabas explorar?</li>
+                        <li><b>Resolución:</b> ¿qué decisiones tomaste?</li>
+                        <li><b>Próximo paso:</b> ¿qué modificarías?</li>
+                      </ul>
+                    </div>
+                  </article>
+
+                  <article class="slide" data-section="connections">
+                    <span class="slide-tag">CONNECTIONS · SEÑAL 01</span>
+                    <h3>Referentes que conectan</h3>
+                    <p>Incluye al menos cinco referentes externos: artistas, obras, proyectos, estudios o lecturas.</p>
+                    <div class="prompt-box">
+                      <strong>Para cada referente</strong>
+                      <ul>
+                        <li>Nombre y enlace a la fuente.</li>
+                        <li>Una obra o idea que te interesó.</li>
+                        <li>Su relación con tu proceso personal.</li>
+                      </ul>
+                    </div>
+                    <p class="editable-note">Duplica esta tarjeta y completa tus cinco conexiones.</p>
+                  </article>
+
+                  <article class="slide" data-section="skills">
+                    <span class="slide-tag">SKILLS · INVENTARIO 01</span>
+                    <h3>Habilidades desbloqueadas</h3>
+                    <p>Registra conocimientos, métodos y habilidades que desarrollaste durante la cursada.</p>
+                    <div class="skill-grid">
+                      <div><strong>01</strong><span>Herramientas</span></div>
+                      <div><strong>02</strong><span>Diseño visual</span></div>
+                      <div><strong>03</strong><span>Prototipado</span></div>
+                      <div><strong>04</strong><span>Resolución de problemas</span></div>
+                    </div>
+                    <p class="editable-note">Personaliza estas categorías con tus aprendizajes concretos.</p>
+                  </article>
+
+                  <article class="slide" data-section="final">
+                    <span class="slide-tag">FINAL LEVEL · REFLEXIÓN</span>
+                    <h3>El recorrido sigue después del juego</h3>
+                    <p>Escribe aquí tu reflexión final de entre 300 y 500 palabras sobre tu proceso en la materia.</p>
+                    <div class="prompt-box">
+                      <strong>Una guía posible</strong>
+                      <ul>
+                        <li>¿Con qué ideas comenzaste y cómo cambiaron?</li>
+                        <li>¿Qué desafíos enfrentaste y cómo los resolviste?</li>
+                        <li>¿Qué aprendizaje representa mejor tu recorrido?</li>
+                        <li>¿Qué te gustaría explorar a continuación?</li>
+                      </ul>
+                    </div>
+                    <p class="editable-note">Sustituye esta guía por tu propia reflexión.</p>
+                  </article>
+                </div>
+
+                <div class="slide-controls">
+                  <button class="small-control" id="previous-slide" type="button">← ANTERIOR</button>
+                  <span id="slide-counter" aria-live="polite">01 / 01</span>
+                  <button class="small-control" id="next-slide" type="button">SIGUIENTE →</button>
+                </div>
+              </section>
+
+              <div class="unlock-banner" id="unlock-banner" hidden aria-live="polite">
+                <strong>PLAYER 01 — DESIGNER UNLOCKED</strong>
+                <span>Completaste todas las estaciones. Tu recorrido queda desbloqueado.</span>
+              </div>
+
+              <footer class="screen-footer">
+                <button class="small-control" id="back-button" type="button" hidden>← VOLVER AL MAPA</button>
+                <span id="screen-hint">Apunta a una estación y haz una pinza para entrar.</span>
+              </footer>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="control-deck" aria-label="Controles arcade">
+      <div class="joystick-area">
+        <div class="joystick-illustration" aria-hidden="true"><i></i></div>
+        <div class="joystick-buttons">
+          <button class="deck-button deck-button--small" id="joystick-left" type="button" aria-label="Estación anterior">←</button>
+          <button class="deck-button deck-button--select" id="joystick-select" type="button">SELECT</button>
+          <button class="deck-button deck-button--small" id="joystick-right" type="button" aria-label="Estación siguiente">→</button>
+        </div>
+        <span class="deck-label">JOYSTICK</span>
+      </div>
+
+      <nav class="station-nav" aria-label="Estaciones del juego">
+        <button class="station-button station-button--violet" type="button" data-section="tools"><span class="station-orb"></span><span>TOOLS</span></button>
+        <button class="station-button station-button--pink" type="button" data-section="projects"><span class="station-orb"></span><span>PROJECTS</span></button>
+        <button class="station-button station-button--cyan" type="button" data-section="connections"><span class="station-orb"></span><span>CONNECTIONS</span></button>
+        <button class="station-button station-button--green" type="button" data-section="skills"><span class="station-orb"></span><span>SKILLS</span></button>
+        <button class="station-button station-button--amber" type="button" data-section="final"><span class="station-orb"></span><span>FINAL LEVEL</span></button>
+      </nav>
+
+      <div class="crank-area">
+        <div class="crank-wheel" id="crank-wheel" aria-label="Manivela giratoria"><i></i></div>
+        <div class="crank-buttons">
+          <button class="deck-button deck-button--small" id="crank-previous" type="button" aria-label="Manivela hacia atrás">↶</button>
+          <button class="deck-button deck-button--small" id="crank-next" type="button" aria-label="Manivela hacia adelante">↷</button>
+        </div>
+        <span class="deck-label">ARCHIVE CRANK</span>
+      </div>
+    </section>
+
+    <section class="camera-status" aria-label="Controles de cámara">
+      <div class="camera-preview">
+        <video id="camera-video" autoplay playsinline muted></video>
+        <span id="camera-placeholder">CÁMARA<br><small>DESACTIVADA</small></span>
+      </div>
+      <div class="camera-copy">
+        <strong id="camera-title">CONTROLA LA MÁQUINA CON TU MANO</strong>
+        <span id="camera-message" role="status">Activa la cámara. Apunta con el índice y junta pulgar e índice para presionar.</span>
+      </div>
+      <button class="neon-button neon-button--cyan" id="camera-button" type="button">ACTIVAR CÁMARA</button>
+    </section>
+
+    <p class="global-help">
+      Cámara: índice para apuntar · pinza pulgar/índice para presionar · gira en círculo sobre la manivela para recorrer.
+      Teclado: <kbd>←</kbd>/<kbd>→</kbd> · <kbd>Enter</kbd> · <kbd>Esc</kbd>
+    </p>
+  </main>
+
+  <div class="hand-cursor" id="hand-cursor" aria-hidden="true">
+    <span class="cursor-dot"></span>
+    <span class="cursor-label">PLAYER 01</span>
+  </div>
+</body>
+</html>
